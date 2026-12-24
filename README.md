@@ -28,13 +28,13 @@ Follow these steps to run the project locally.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/s-ebrahimi-dev/react-router
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd YOUR_PROJECT_NAME
+cd React-Router Practice-App
 ```
 
 ### 3. Install dependencies
