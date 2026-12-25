@@ -7,7 +7,7 @@ function NotFound() {
   useEffect(() => {
     setTimeout(() => {
       navigate("/home");
-    }, 3000);
+    }, 10000);
   }, []);
   const goToHome = () => {
     navigate("/home", { replace: true });
