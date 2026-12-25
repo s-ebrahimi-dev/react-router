@@ -1,10 +1,14 @@
-
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 function NotFound() {
+  const navigate = useNavigate();
+
+  const goToHome = () => {
+    navigate("/home");
+  };
+
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-6 py-12 text-white">
-
       {/* Background Effects */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-indigo-600/20 blur-[120px]" />
 
@@ -12,7 +16,6 @@ function NotFound() {
 
       {/* Main Content */}
       <div className="relative z-10 mx-auto w-full max-w-xl text-center">
-
         {/* Icon */}
         <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-3xl border border-indigo-400/20 bg-indigo-500/10 shadow-lg shadow-indigo-500/10">
           <svg
@@ -43,8 +46,8 @@ function NotFound() {
 
         {/* Description */}
         <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-slate-400 sm:text-base">
-          The page you're looking for seems to have taken a wrong turn.
-          It may have been moved, deleted, or never existed.
+          The page you're looking for seems to have taken a wrong turn. It may
+          have been moved, deleted, or never existed.
         </p>
 
         {/* Action Button */}
@@ -66,19 +69,22 @@ function NotFound() {
               d="m2.25 12 8.954-8.955c.44-.44 1.152-.44 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125h4.125v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"
             />
           </svg>
-
           Back to Homepage
-
           <span className="transition-transform duration-300 group-hover:translate-x-1">
             →
           </span>
         </Link>
-
+        <button
+          type="button"
+          className="border border-amber-300 rounded-4xl p-2.5 ml-5  cursor-pointer"
+          onClick={goToHome}
+        >
+          بازگشت
+        </button>
         {/* Footer */}
         <p className="mt-12 text-xs text-slate-600">
           Don't worry, let's get you back on track.
         </p>
-
       </div>
     </main>
   );

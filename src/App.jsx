@@ -5,7 +5,7 @@ import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Navbar from "./components/Navbar/Navbar";
-import NotFound from "./pages/NoutFound";
+import NotFound from "./pages/NotFound";
 const App = () => {
   return (
     <>
