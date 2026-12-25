@@ -1,10 +1,16 @@
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 
 function NotFound() {
   const navigate = useNavigate();
 
+  useEffect(() => {
+    setTimeout(() => {
+      navigate("/home");
+    }, 3000);
+  }, []);
   const goToHome = () => {
-    navigate("/home");
+    navigate("/home", { replace: true });
   };
 
   return (
