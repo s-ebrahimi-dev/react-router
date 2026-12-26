@@ -1,7 +1,9 @@
-import { useEffect } from "react";
-import { Link, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, Navigate } from "react-router";
 
 function NotFound() {
+  const [ isLogin, setIsLogin]  = useState(false);
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -87,6 +89,7 @@ function NotFound() {
         >
           بازگشت
         </button>
+        {!isLogin && <Navigate to={"/home"} />}
         {/* Footer */}
         <p className="mt-12 text-xs text-slate-600">
           Don't worry, let's get you back on track.
