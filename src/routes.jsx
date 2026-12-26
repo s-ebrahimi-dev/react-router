@@ -1,39 +1,30 @@
-import { createBrowserRouter } from "react-router";
-
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Register from "./pages/Register";
-
-import NotFound from "./pages/NotFound";
-import Dashboard from "./pages/Dashboard";
-
+import { createBrowserRouter, Outlet } from "react-router";
+import NotFound from "./pages/NotFound"
 const router = createBrowserRouter([
   {
-    path: "/dashboard",
-    element: <Dashboard />,
+    path: "/",
+    element: (
+      <div>
+        Home Page
+        <br />
+        <Outlet />
+        <div>Footer</div>
+      </div>
+    ),
     children: [
       {
         index: true,
-        element: <div>this is home page</div>,
+        element: <div>Index Page (Courses List)</div>,
       },
       {
-        path: "about",
-        element: <About />,
+        path: "courses/:courseId",
+        element: <div>Course Detail Page</div>,
       },
       {
-        path: "contact",
-        element: <Contact />,
-      },
-      {
-        path: "register",
-        element: <Register />,
+        path: "/*",
+        element: <NotFound/>,
       },
     ],
-  },
-  ,
-  {
-    path: "/*",
-    element: <NotFound />,
   },
 ]);
 
