@@ -1,8 +1,12 @@
+import Navbar from "../components/Navbar/Navbar"
 
 
 const Login = () => {
   return (
-    <h1 className="ml-5 mt-15">This is Login Page</h1>
+    <>
+      <Navbar/>
+      <h1 className="mt-15 ml-5">This is Login Page</h1>
+    </>
   )
 }
 
