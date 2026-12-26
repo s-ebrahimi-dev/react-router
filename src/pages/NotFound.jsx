@@ -2,17 +2,17 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, Navigate } from "react-router";
 
 function NotFound() {
-  const [ isLogin, setIsLogin]  = useState(false);
+  
 
   const navigate = useNavigate();
 
   useEffect(() => {
     setTimeout(() => {
-      navigate("/home");
+      navigate("/dashboard");
     }, 10000);
   }, []);
   const goToHome = () => {
-    navigate("/home", { replace: true });
+    navigate("/dashboard", { replace: true });
   };
 
   return (
@@ -89,7 +89,7 @@ function NotFound() {
         >
           بازگشت
         </button>
-        {!isLogin && <Navigate to={"/home"} />}
+        
         {/* Footer */}
         <p className="mt-12 text-xs text-slate-600">
           Don't worry, let's get you back on track.
