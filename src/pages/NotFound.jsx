@@ -8,11 +8,11 @@ function NotFound() {
   const [user, setUser] = useState({})
   useEffect(() => {
     setTimeout(() => {
-      navigate("/dashboard");
+      navigate("/");
     }, 10000);
   }, []);
   const goToHome = () => {
-    navigate("/dashboard", { replace: true });
+    navigate("/", { replace: true });
   };
 
   return (
@@ -60,7 +60,7 @@ function NotFound() {
 
         {/* Action Button */}
         <Link
-          to="/home"
+          to="/"
           className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-indigo-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-indigo-500 hover:shadow-indigo-500/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-400"
         >
           <svg
