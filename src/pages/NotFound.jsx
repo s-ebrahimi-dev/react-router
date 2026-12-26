@@ -5,7 +5,7 @@ function NotFound() {
   
 
   const navigate = useNavigate();
-
+  const [user, setUser] = useState({})
   useEffect(() => {
     setTimeout(() => {
       navigate("/dashboard");
