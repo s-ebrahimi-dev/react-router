@@ -1,6 +1,6 @@
 import { createBrowserRouter, Outlet } from "react-router";
 import RootLayout from "./components/layouts/RootLayout";
-import Course from "./pages/Course";
+import CourseDetail from "./pages/Course";
 import NotFound from "./pages/NotFound";
 import Home from "./pages/Home";
 const router = createBrowserRouter([
@@ -14,7 +14,7 @@ const router = createBrowserRouter([
       },
       {
         path: "courses/:courseId",
-        element: <Course/>,
+        element: <CourseDetail/>,
       },
       {
         path: "/*",
