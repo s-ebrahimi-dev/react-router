@@ -1,8 +1,15 @@
 import { createBrowserRouter, Outlet } from "react-router";
 import RootLayout from "./components/layouts/RootLayout";
-import CourseDetail from "./pages/Course";
-import NotFound from "./pages/NotFound";
+
 import Home from "./pages/Home";
+import CourseDetails from "./pages/Course";
+import NotFound from "./pages/NotFound";
+import PrivateRoute from "./components/PrivateRoute";
+
+import Users from "./pages/dashboard/Users";
+import Products from "./pages/dashboard/Products";
+import Comments from "./pages/dashboard/Comments";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -14,12 +21,31 @@ const router = createBrowserRouter([
       },
       {
         path: "courses/:courseId",
-        element: <CourseDetail />,
+        element: <CourseDetails />,
       },
       {
-        path: "/*",
+        path: "/*", // /swr -> "/" , "/swr"
         element: <NotFound />,
-        handle: { hideFooter: true, hideHeader: true },
+        handle: { hideFooter: true },
+      },
+    ],
+  },
+
+  {
+    path: "/dashboard",
+    element: <PrivateRoute />,
+    children: [
+      {
+        index: true,
+        element: <Users />,
+      },
+      {
+        path: "products",
+        element: <Products />,
+      },
+      {
+        path: "comments",
+        element: <Comments />,
       },
     ],
   },
