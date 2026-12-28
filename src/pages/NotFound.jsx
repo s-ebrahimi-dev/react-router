@@ -12,7 +12,7 @@ function NotFound() {
     }, 10000);
   }, []);
   const goToHome = () => {
-    navigate("/", { replace: true });
+    navigate("/", { replace: true, preventScrollReset:true }  );
   };
 
   return (

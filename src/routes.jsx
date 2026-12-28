@@ -10,15 +10,16 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home/>,
+        element: <Home />,
       },
       {
         path: "courses/:courseId",
-        element: <CourseDetail/>,
+        element: <CourseDetail />,
       },
       {
         path: "/*",
-        element: <NotFound/>,
+        element: <NotFound />,
+        handle: { hideFooter: true, hideHeader: true },
       },
     ],
   },
