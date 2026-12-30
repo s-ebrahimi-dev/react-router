@@ -10,6 +10,11 @@ import Users from "./pages/dashboard/Users";
 import Products from "./pages/dashboard/Products";
 import Comments from "./pages/dashboard/Comments";
 
+const fetchUsers = async () => {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users");
+  const users = await response.json();
+  return users;
+};
 const router = createBrowserRouter([
   {
     path: "/",
@@ -38,6 +43,7 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <Users />,
+        loader: fetchUsers,
       },
       {
         path: "products",
