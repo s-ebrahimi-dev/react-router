@@ -1,4 +1,4 @@
-import { Outlet, useMatches } from "react-router";
+import { Outlet, ScrollRestoration, useMatches } from "react-router";
 import Header from "../common/Header";
 import Footer from "../common/Footer";
 import BackgroundUi from "../common/BackgroundUi";
@@ -10,7 +10,7 @@ const RootLayout = () => {
   return (
     <section id="root">
       <Header />
-
+      <ScrollRestoration/>
       <main id="content" className="z-10 relative">
         <Outlet />
       </main>
