@@ -1,4 +1,4 @@
-import { Link, useNavigate, Navigate } from "react-router";
+import { NavLink } from "react-router";
 
 const Header = () => {
   return (
@@ -7,28 +7,37 @@ const Header = () => {
         <div className="flex items-center justify-between">
           <ul className="flex items-center gap-8">
             <li>
-              <Link
+              <NavLink
                 to="/"
-                className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                className={({ isActive }) =>
+                  `${isActive ? "text-2xl font-bold" : ""}`
+                }
+                end
               >
                 خانه
-              </Link>
+              </NavLink>
             </li>
             <li>
-              <a
-                href="/"
-                className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+              <NavLink
+                to="/about"
+                className={({ isActive }) =>
+                  `${isActive ? "text-2xl font-bold" : ""}`
+                }
+                end
               >
                 درباره ما
-              </a>
+              </NavLink>
             </li>
             <li>
-              <a
-                href="/"
-                className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+              <NavLink
+                to="/services"
+                className={({ isActive }) =>
+                  `${isActive ? "text-2xl font-bold" : ""}`
+                }
+                end
               >
                 خدمات
-              </a>
+              </NavLink>
             </li>
             <li>
               <a
